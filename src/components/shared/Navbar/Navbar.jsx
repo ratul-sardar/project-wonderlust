@@ -4,6 +4,8 @@ import { Button } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { CiMenuFries } from "react-icons/ci";
+import { IoClose } from "react-icons/io5";
 
 const navlinks = [
   { name: "Home", link: "/ " },
@@ -18,7 +20,7 @@ export default function Navbar() {
   return (
     <nav className="relative cssContainer flex items-center justify-between bg-white shadow-xs rounded-xl p-3">
       {/* Desktop NavLinks*/}
-      <ul className="flex gap-2">
+      <ul className="hidden md:flex gap-3">
         <Navlink></Navlink>
       </ul>
 
@@ -29,30 +31,38 @@ export default function Navbar() {
           alt="brand logo"
           width={200}
           height={200}
+          className="w-30 h-auto md:w-50 "
         ></Image>
       </Link>
 
       {/* Login Cta*/}
-      <div className="flex gap-2">
+      <div className="hidden md:flex gap-2">
         <LoginCta></LoginCta>
       </div>
 
       {/* Hamburgur Menu*/}
-      <div className=""></div>
+      <div
+        onClick={() => setShowMobileNav(!showMobileNav)}
+        className="text-black text-2xl md:hidden"
+      >
+        {showMobileNav ? <IoClose /> : <CiMenuFries />}
+      </div>
 
       {/* Mobile Menu*/}
-      <div className="absolute top-[120%] right-0 w-full bg-white border border-gray-500 rounded-xl p-4">
-        {/* Contents*/}
-        <div className="">
-          <ul className="flex flex-col items-center gap-5 mb-8">
-            <Navlink></Navlink>
-          </ul>
+      {showMobileNav && (
+        <div className="absolute top-[120%] right-0 w-full bg-white border border-gray-500 rounded-xl p-4">
+          {/* Contents*/}
+          <div className="">
+            <ul className="flex flex-col items-center gap-5 mb-8">
+              <Navlink></Navlink>
+            </ul>
 
-          <div className="flex items-center justify-center gap-3 ">
-            <LoginCta></LoginCta>
+            <div className="flex items-center justify-center gap-3 ">
+              <LoginCta></LoginCta>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </nav>
   );
 }
