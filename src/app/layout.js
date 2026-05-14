@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className="relative min-h-full flex flex-col"
       >
-        <header className="fixed top-3 w-full">
+        <header className="fixed top-3 z-50 w-full">
           <Navbar></Navbar>
         </header>
         {children}

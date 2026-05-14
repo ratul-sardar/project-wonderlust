@@ -28,6 +28,6 @@ body {
 
 @layer components {
     .cssContainer {
-        @apply w-11/12 max-w-360 mx-auto;
+        @apply w-11/12 max-w-360 mx-auto py-15 md:py-20 lg:py-30;
     }
 }
