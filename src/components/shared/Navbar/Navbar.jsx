@@ -9,8 +9,8 @@ import { IoClose } from "react-icons/io5";
 
 const navlinks = [
   { name: "Home", link: "/" },
-  { name: "Destinations", link: "/one" },
-  { name: "My Bookings", link: "/two" },
+  { name: "Destinations", link: "/destinations" },
+  { name: "My Bookings", link: "/my-bookings" },
   { name: "Add Destination", link: "/add-destination" },
 ];
 

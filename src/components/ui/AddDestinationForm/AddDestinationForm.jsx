@@ -26,10 +26,10 @@ export default function AddDestinationForm() {
       body: JSON.stringify(formObj),
     });
 
-    if (!res.ok) {
-      const text = await res.text();
-      throw new Error(text);
-    }
+    // if (!res.ok) {
+    //   const text = await res.text();
+    //   throw new Error(text);
+    // }
 
     const resData = await res.json();
     console.log(resData);
